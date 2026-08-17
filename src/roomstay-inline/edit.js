@@ -16,6 +16,7 @@ export default function Edit( { attributes, setAttributes } ) {
             label="Roomstay Location ID"
             value={ locationId }
             onChange={ ( value ) => setAttributes( { locationId: value } ) }
+						help='Demark'
 					/>
 				</PanelBody>
 			</InspectorControls>
