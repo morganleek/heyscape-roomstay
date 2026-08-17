@@ -4,19 +4,27 @@ import { PanelBody, TextControl } from '@wordpress/components';
 import './editor.scss';
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { locationId } = attributes;
+	const { locationId, roomCode } = attributes;
 
 	return (
 		<div { ...useBlockProps() }>
 			<InspectorControls>
-				<PanelBody title="Settings">
+				<PanelBody title="Roomstay Settings">
 					<TextControl
             __nextHasNoMarginBottom
             __next40pxDefaultSize
-            label="Roomstay Location ID"
+            label="Location ID"
             value={ locationId }
             onChange={ ( value ) => setAttributes( { locationId: value } ) }
-						help='Demark'
+						help='E.g. "Demark", "Busselton"'
+					/>
+					<TextControl
+            __nextHasNoMarginBottom
+            __next40pxDefaultSize
+            label="Room Code"
+            value={ roomCode }
+            onChange={ ( value ) => setAttributes( { roomCode: value === "" ? "" : parseInt( value ) } ) }
+						help='Leave empty for all rooms'
 					/>
 				</PanelBody>
 			</InspectorControls>
@@ -35,7 +43,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					<path d="M16.7518 29.1002L0.000244141 1.87292V18.7751V32.0566C1.59736 32.4384 3.26424 32.6405 4.97834 32.6405C9.33014 32.6405 13.3776 31.3374 16.7518 29.1002Z" fill="#00D7E1"></path>
 					<path class="logo-color" fill-rule="evenodd" clip-rule="evenodd" d="M0.000244141 20.7454V18.823V1.92084L11.1359 20.0203C9.39645 21.2519 7.27196 21.9758 4.97842 21.9758C3.18045 21.9758 1.48638 21.531 0.000244141 20.7454Z"></path>
 				</svg>
-				{ locationId ? <p>Room Stay ID `{ locationId }`</p> : <p>Set the Room Stay ID for this Cabin</p> }
+				{ ( locationId || roomCode ) && 
+					<p>
+						{ locationId ? <span>Roomstay Location ID `{ locationId }`</span> : <span>Set the Roomstay Locaiton ID for this Cabin</span> }
+						{ roomCode ? <><br /><span>Roomstay Room Code `{ roomCode }`</span></> : "" }
+					</p>	
+				}
 			</div>
 		</div>
 	);

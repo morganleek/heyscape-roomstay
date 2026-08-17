@@ -48,6 +48,10 @@ return array(
 			'locationId' => array(
 				'default' => null,
 				'type' => 'string'
+			),
+			'roomCode' => array(
+				'default' => null,
+				'type' => 'integer'
 			)
 		),
 		'textdomain' => 'roomstay',

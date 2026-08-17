@@ -15,6 +15,10 @@
 		"locationId": {
 			"default": null,
 			"type": "string"
+		},
+		"roomCode": {
+			"default": null,
+			"type": "integer"
 		}
 	},
 	"textdomain": "roomstay",
